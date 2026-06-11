@@ -1,0 +1,618 @@
+.ms-logo{color:#fff;font-size:20px;font-weight:800;letter-spacing:-0.3px}
+.ms-tagline{color:rgba(255,255,255,0.82);font-size:11px;margin-top:1px}
+.ms-logo-wrap{display:flex;flex-direction:column}
+.conn-indicator{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.15);padding:5px 10px;border-radius:20px}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.conn-dot.offline{background:#F87171}
+ 
+/* PROGRESS */
+.ms-progress{padding:18px 20px 0;background:#F1F5F9}
+.ms-steps-row{display:flex;align-items:center}
+.ms-step{display:flex;flex-direction:column;align-items:center;flex:1}
+.ms-step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid #CBD5E1;background:#fff;color:#94A3B8;transition:all 0.2s}
+.ms-step-circle.done{background:#0EA5A0;border-color:#0EA5A0;color:#fff}
+.ms-step-circle.active{background:#fff;border-color:#0EA5A0;color:#0EA5A0}
+.ms-step-label{font-size:10px;color:#94A3B8;margin-top:4px;text-align:center}
+.ms-step-label.active{color:#0EA5A0;font-weight:700}
+.ms-step-label.done{color:#0EA5A0}
+.ms-step-line{flex:1;height:2px;background:#E2E8F0;margin-top:-18px;transition:background 0.3s}
+.ms-step-line.done{background:#0EA5A0}
+ 
+/* BODY */
+.ms-body{padding:14px 14px 32px}
+.ms-card{background:#fff;border:0.5px solid #E2E8F0;border-radius:14px;padding:20px;margin-bottom:12px}
+.ms-card-title{font-size:16px;font-weight:700;color:#1E293B;margin-bottom:4px}
+.ms-card-sub{font-size:12px;color:#64748B;margin-bottom:16px}
+ 
+/* UPLOAD */
+.upload-zone{border:2px dashed #CBD5E1;border-radius:12px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color 0.15s,background 0.15s}
+.upload-zone:hover{border-color:#0EA5A0;background:#F8FFFE}
+.upload-zone.has-file{border-color:#0EA5A0;background:#F0FAFA;border-style:solid}
+.upload-icon{font-size:34px;color:#0EA5A0;margin-bottom:10px}
+.upload-title{font-size:14px;font-weight:700;color:#1E293B;margin-bottom:4px}
+.upload-sub{font-size:12px;color:#64748B}
+.upload-types{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.upload-type-badge{font-size:10px;background:#F1F5F9;color:#475569;padding:3px 9px;border-radius:4px;border:0.5px solid #E2E8F0}
+.file-confirmed{display:flex;align-items:center;gap:10px;background:#F0FAFA;border:0.5px solid #0EA5A0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.file-confirmed-icon{color:#0EA5A0;font-size:20px;flex-shrink:0}
+.file-confirmed-name{font-size:13px;font-weight:600;color:#1E293B}
+.file-confirmed-size{font-size:11px;color:#64748B;margin-top:2px}
+.file-remove{margin-left:auto;font-size:17px;color:#94A3B8;cursor:pointer}
+.file-remove:hover{color:#EF4444}
+ 
+/* WAITING SCREEN */
+.waiting-screen{text-align:center;padding:30px 20px}
+.waiting-anim{width:64px;height:64px;border-radius:50%;background:#F0FAFA;border:3px solid #0EA5A0;border-top-color:transparent;animation:spin 1s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.waiting-title{font-size:16px;font-weight:700;color:#1E293B;margin-bottom:6px}
+.waiting-sub{font-size:13px;color:#64748B;line-height:1.6}
+.waiting-steps{display:flex;flex-direction:column;gap:8px;margin-top:18px;text-align:left}
+.waiting-step{display:flex;align-items:center;gap:10px;font-size:12px;color:#64748B;background:#F8FAFC;border-radius:8px;padding:10px 12px}
+.waiting-step i{color:#0EA5A0;font-size:15px;flex-shrink:0}
+.waiting-step.done-step{color:#16A34A;background:#F0FDF4}
+.waiting-step.done-step i{color:#16A34A}
+ 
+/* SAVINGS BANNER */
+.savings-banner{background:#F0FDF4;border:1px solid #86EFAC;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.savings-icon{font-size:26px;color:#16A34A;flex-shrink:0}
+.savings-text{font-size:12px;color:#15803D}
+.savings-amount{font-size:20px;font-weight:800;color:#15803D;margin-top:2px}
+ 
+/* MEDICINE LIST */
+.medicine-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.medicine-item{border:0.5px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.med-info{flex:1}
+.med-name{font-size:13px;font-weight:700;color:#1E293B;margin-bottom:2px}
+.med-qty{font-size:11px;color:#64748B}
+.med-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#F0FAFA;color:#0E7490;border:0.5px solid #A5F3F0;border-radius:4px;padding:2px 7px;margin-top:4px}
+.med-prices{text-align:right;flex-shrink:0}
+.med-original{font-size:11px;color:#94A3B8;text-decoration:line-through}
+.med-discounted{font-size:15px;font-weight:800;color:#0EA5A0}
+ 
+/* PRICE SUMMARY */
+.price-summary{background:#F8FAFC;border:0.5px solid #E2E8F0;border-radius:10px;padding:14px 16px}
+.price-row{display:flex;justify-content:space-between;font-size:13px;color:#475569;padding:5px 0}
+.price-row .val{font-weight:600}
+.price-row.discount{color:#16A34A}
+.price-row.discount .val{color:#16A34A;font-weight:700}
+.price-row.delivery{color:#16A34A}
+.price-row.delivery .val{color:#16A34A;font-weight:700}
+.price-row.total{border-top:0.5px solid #E2E8F0;margin-top:6px;padding-top:10px;font-size:15px;font-weight:800;color:#1E293B}
+ 
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;font-weight:700;color:#475569;margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.5px}
+.form-input{width:100%;border:0.5px solid #CBD5E1;border-radius:8px;padding:11px 13px;font-size:14px;color:#1E293B;font-family:inherit;background:#fff;transition:border-color 0.15s,box-shadow 0.15s}
+.form-input:focus{outline:none;border-color:#0EA5A0;box-shadow:0 0 0 3px rgba(14,165,160,0.1)}
+.form-input::placeholder{color:#CBD5E1}
+textarea.form-input{resize:none;height:82px;line-height:1.6}
+.form-hint{font-size:11px;color:#94A3B8;margin-top:4px}
+ 
+/* CONFIRMATION */
+.confirm-header{text-align:center;padding:8px 0 16px}
+.confirm-check{width:58px;height:58px;background:#F0FDF4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.confirm-check i{font-size:30px;color:#16A34A}
+.confirm-title{font-size:19px;font-weight:800;color:#1E293B;margin-bottom:4px}
+.confirm-sub{font-size:13px;color:#64748B}
+.order-number{background:#F0FAFA;border:1px solid #A5F3F0;border-radius:10px;padding:12px 16px;text-align:center;margin:14px 0 16px}
+.order-number-label{font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:0.5px}
+.order-number-val{font-size:22px;font-weight:800;color:#0EA5A0;letter-spacing:1.5px;margin-top:2px}
+.order-summary-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:0.5px solid #F1F5F9;color:#475569}
+.order-summary-row:last-child{border-bottom:none}
+.order-summary-row.savings-row{color:#16A34A;font-weight:700}
+.order-summary-row.final{font-size:15px;font-weight:800;color:#1E293B;border-top:0.5px solid #E2E8F0;padding-top:10px;margin-top:4px;border-bottom:none}
+.status-badges{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.delivery-badge{display:inline-flex;align-items:center;gap:5px;background:#F0FDF4;color:#15803D;font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;border:0.5px solid #86EFAC}
+.cod-badge{display:inline-flex;align-items:center;gap:5px;background:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;border:0.5px solid #BFDBFE}
+.support-card{background:#FFF7ED;border:0.5px solid #FED7AA;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-top:12px}
+.support-icon{font-size:20px;color:#EA580C;flex-shrink:0}
+.support-text{font-size:12px;color:#9A3412}
+.support-num{font-size:14px;font-weight:700;color:#9A3412;margin:2px 0}
+ 
+/* BUTTONS */
+.ms-btn{width:100%;background:#0EA5A0;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit;transition:background 0.15s,transform 0.1s}
+.ms-btn:hover{background:#0C9690}
+.ms-btn:active{transform:scale(0.99)}
+.ms-btn:disabled{background:#CBD5E1;cursor:not-allowed;transform:none}
+.ms-btn-outline{width:100%;background:#fff;color:#0EA5A0;border:1.5px solid #0EA5A0;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit;transition:background 0.15s}
+.ms-btn-outline:hover{background:#F0FAFA}
+ 
+/* PANELS */
+.step-panel{display:none}
+.step-panel.active{display:block}
+.hidden{display:none!important}
+ 
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+ 
+@media(max-width:540px){.ms-body{padding:12px 10px 32px}.ms-progress{padding:14px 14px 0}}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+ 
+<!-- HEADER -->
+<div class="ms-header">
+  <div class="ms-logo-wrap">
+    <div class="ms-logo">💊 MediSave</div>
+    <div class="ms-tagline">Cheaper Medicines, Free Delivery</div>
+  </div>
+  <div class="conn-indicator">
+    <div class="conn-dot" id="connDot"></div>
+    <span id="connText">Live</span>
+  </div>
+</div>
+ 
+<!-- PROGRESS -->
+<div class="ms-progress">
+  <div class="ms-steps-row">
+    <div class="ms-step">
+      <div class="ms-step-circle active" id="sc1">1</div>
+      <div class="ms-step-label active" id="sl1">Upload</div>
+    </div>
+    <div class="ms-step-line" id="line1"></div>
+    <div class="ms-step">
+      <div class="ms-step-circle" id="sc2">2</div>
+      <div class="ms-step-label" id="sl2">Review</div>
+    </div>
+    <div class="ms-step-line" id="line2"></div>
+    <div class="ms-step">
+      <div class="ms-step-circle" id="sc3">3</div>
+      <div class="ms-step-label" id="sl3">Medicines</div>
+    </div>
+    <div class="ms-step-line" id="line3"></div>
+    <div class="ms-step">
+      <div class="ms-step-circle" id="sc4">4</div>
+      <div class="ms-step-label" id="sl4">Details</div>
+    </div>
+    <div class="ms-step-line" id="line4"></div>
+    <div class="ms-step">
+      <div class="ms-step-circle" id="sc5">5</div>
+      <div class="ms-step-label" id="sl5">Done</div>
+    </div>
+  </div>
+</div>
+ 
+<div class="ms-body">
+ 
+<!-- STEP 1: UPLOAD -->
+<div class="step-panel active" id="step1">
+  <div class="ms-card">
+    <div class="ms-card-title">Upload Your Prescription</div>
+    <div class="ms-card-sub">Our pharmacist will review it and send you the best price</div>
+    <div class="upload-zone" id="uploadZone" onclick="triggerUpload()" role="button" tabindex="0">
+      <div class="upload-icon"><i class="ti ti-cloud-upload" aria-hidden="true"></i></div>
+      <div class="upload-title">Tap to upload prescription</div>
+      <div class="upload-sub">JPG, PNG or PDF — max 10MB</div>
+      <div class="upload-types">
+        <span class="upload-type-badge">JPG</span>
+        <span class="upload-type-badge">PNG</span>
+        <span class="upload-type-badge">PDF</span>
+        <span class="upload-type-badge">Max 10MB</span>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleFile(this)">
+    <div class="file-confirmed hidden" id="fileConfirmed">
+      <i class="ti ti-file-check file-confirmed-icon" aria-hidden="true"></i>
+      <div style="flex:1">
+        <div class="file-confirmed-name" id="fileName">prescription.jpg</div>
+        <div class="file-confirmed-size" id="fileSize">Ready</div>
+      </div>
+      <i class="ti ti-x file-remove" onclick="removeFile(event)"></i>
+    </div>
+  </div>
+  <button class="ms-btn" id="checkBtn" disabled onclick="sendPrescription()">
+    <i class="ti ti-send" aria-hidden="true"></i> Send to Pharmacist →
+  </button>
+</div>
+ 
+<!-- STEP 2: WAITING -->
+<div class="step-panel" id="step2">
+  <div class="ms-card">
+    <div class="waiting-screen">
+      <div class="waiting-anim"></div>
+      <div class="waiting-title">Prescription Under Review</div>
+      <div class="waiting-sub">Our licensed pharmacist is reviewing your prescription and finding the best prices for you.</div>
+      <div class="waiting-steps">
+        <div class="waiting-step done-step" id="ws1">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>
+          <span>Prescription received by pharmacist</span>
+        </div>
+        <div class="waiting-step" id="ws2">
+          <i class="ti ti-stethoscope" aria-hidden="true"></i>
+          <span>Pharmacist reviewing medicines…</span>
+        </div>
+        <div class="waiting-step" id="ws3">
+          <i class="ti ti-tag" aria-hidden="true"></i>
+          <span>Finding best prices for you…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:12px;color:#94A3B8;margin-top:6px">
+    <i class="ti ti-clock" aria-hidden="true" style="vertical-align:-2px"></i>
+    Usually takes 2–5 minutes
+  </div>
+</div>
+ 
+<!-- STEP 3: PRICE BREAKDOWN (sent by pharmacist) -->
+<div class="step-panel" id="step3">
+  <div class="savings-banner">
+    <i class="ti ti-tag savings-icon" aria-hidden="true"></i>
+    <div>
+      <div class="savings-text">Total savings on this order</div>
+      <div class="savings-amount" id="patientSavingsAmt">You saved Rs 1,000 🎉</div>
+    </div>
+  </div>
+  <div class="ms-card">
+    <div class="ms-card-title">Your Medicines</div>
+    <div class="ms-card-sub">Verified by our licensed pharmacist</div>
+    <div class="medicine-list" id="patientMedList"></div>
+    <div class="price-summary">
+      <div class="price-row">
+        <span>Original total</span>
+        <span class="val" id="patientOrigTotal">Rs 5,000</span>
+      </div>
+      <div class="price-row discount">
+        <span>MediSave discount</span>
+        <span class="val" id="patientDiscountAmt">− Rs 1,000</span>
+      </div>
+      <div class="price-row delivery">
+        <span><i class="ti ti-truck" style="font-size:12px;vertical-align:-1px;margin-right:3px"></i>Delivery</span>
+        <span class="val">FREE</span>
+      </div>
+      <div class="price-row total">
+        <span>Total payable</span>
+        <span id="patientFinalTotal">Rs 4,000</span>
+      </div>
+    </div>
+  </div>
+  <button class="ms-btn" onclick="goTo(4)">Enter Delivery Details →</button>
+  <button class="ms-btn-outline" onclick="goTo(1)">← Upload Different Prescription</button>
+</div>
+ 
+<!-- STEP 4: ORDER DETAILS -->
+<div class="step-panel" id="step4">
+  <div class="ms-card">
+    <div class="ms-card-title">Delivery Details</div>
+    <div class="ms-card-sub">We'll deliver to your doorstep within 2–4 hours</div>
+    <div class="form-group">
+      <label class="form-label" for="nameInput">Full Name</label>
+      <input class="form-input" type="text" id="nameInput" placeholder="e.g. Ahmed Raza" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="phoneInput">Mobile Number</label>
+      <input class="form-input" type="tel" id="phoneInput" placeholder="03XX-XXXXXXX">
+      <div class="form-hint">Pakistani mobile number format</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="addressInput">Full Address</label>
+      <textarea class="form-input" id="addressInput" placeholder="House/Flat no., Street, Area, City"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="landmarkInput">Landmark <span style="color:#94A3B8;font-weight:400;text-transform:none;font-size:11px;letter-spacing:0">(optional)</span></label>
+      <input class="form-input" type="text" id="landmarkInput" placeholder="e.g. Near DHA Phase 5 main gate">
+    </div>
+  </div>
+  <button class="ms-btn" onclick="placeOrder()">
+    <i class="ti ti-lock" aria-hidden="true"></i> Place Order →
+  </button>
+  <button class="ms-btn-outline" onclick="goTo(3)">← Back to Price</button>
+</div>
+ 
+<!-- STEP 5: CONFIRMATION -->
+<div class="step-panel" id="step5">
+  <div class="ms-card">
+    <div class="confirm-header">
+      <div class="confirm-check"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <div class="confirm-title">Order Placed!</div>
+      <div class="confirm-sub">Your medicines are being packed right now</div>
+    </div>
+    <div class="order-number">
+      <div class="order-number-label">Your Order Number</div>
+      <div class="order-number-val" id="orderNum">#MS-2025-00847</div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Order Summary</div>
+    <div id="confirmMedList"></div>
+    <div class="order-summary-row savings-row">
+      <span>💚 Total savings</span>
+      <span id="confirmSavings">− Rs 1,000</span>
+    </div>
+    <div class="order-summary-row">
+      <span>Delivery</span>
+      <span style="color:#16A34A;font-weight:700">FREE</span>
+    </div>
+    <div class="order-summary-row final">
+      <span>Amount to pay on delivery</span>
+      <span id="confirmFinal">Rs 4,000</span>
+    </div>
+    <div class="status-badges">
+      <div>
+        <div style="font-size:11px;color:#64748B;margin-bottom:5px">Delivery</div>
+        <span class="delivery-badge"><i class="ti ti-truck" style="font-size:12px"></i> 2–4 hrs</span>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#64748B;margin-bottom:5px">Payment</div>
+        <span class="cod-badge"><i class="ti ti-cash" style="font-size:12px"></i> Cash on Delivery</span>
+      </div>
+    </div>
+  </div>
+  <div class="support-card">
+    <i class="ti ti-headset support-icon" aria-hidden="true"></i>
+    <div>
+      <div class="support-text">Need help with your order?</div>
+      <div class="support-num">0800-MEDISAVE (0800-6334728)</div>
+      <div class="support-text">Available 8am – 10pm, 7 days a week</div>
+    </div>
+  </div>
+  <button class="ms-btn" onclick="startOver()" style="margin-top:12px">
+    <i class="ti ti-plus" aria-hidden="true"></i> Place Another Order
+  </button>
+</div>
+ 
+</div><!-- /ms-body -->
+</div><!-- /page-wrap -->
+<div class="toast" id="toast"></div>
+ 
+<script>
+
+const channel = new BroadcastChannel("medisave");
+
+var currentStep = 1;
+var prescriptionId = null;
+var priceData = null;
+var channel = null;
+ 
+// BroadcastChannel setup
+try {
+  channel = new BroadcastChannel('medisave_channel');
+  channel.onmessage = function(e) { handleMessage(e.data); };
+  setConnected(true);
+} catch(err) {
+  setConnected(false);
+}
+ 
+// Ping pharmacist to show connection status
+setInterval(function() {
+  if (channel) {
+    try { channel.postMessage({ type: 'PATIENT_PING' }); } catch(e) {}
+  }
+}, 3000);
+ 
+function setConnected(on) {
+  var dot = document.getElementById('connDot');
+  var txt = document.getElementById('connText');
+  if (on) { dot.classList.remove('offline'); txt.textContent = 'Live'; }
+  else { dot.classList.add('offline'); txt.textContent = 'Offline'; }
+}
+ 
+function handleMessage(data) {
+  setConnected(true);
+  if (data.type === 'PHARMACIST_PONG') { setConnected(true); return; }
+ 
+  if (data.type === 'PRICE_SENT' && data.prescriptionId === prescriptionId) {
+    priceData = data;
+    renderPriceBreakdown(data);
+    goTo(3);
+    showToast('Pharmacist has sent your price! 🎉');
+  }
+ 
+  if (data.type === 'ORDER_STATUS_UPDATE' && data.orderId) {
+    // could update a status badge — future enhancement
+  }
+}
+ 
+function goTo(step) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  currentStep = step;
+  document.getElementById('step' + currentStep).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+ 
+function updateProgress() {
+  for (var i = 1; i <= 5; i++) {
+    var circle = document.getElementById('sc' + i);
+    var label = document.getElementById('sl' + i);
+    circle.classList.remove('done', 'active');
+    label.classList.remove('done', 'active');
+    if (i < currentStep) {
+      circle.classList.add('done');
+      label.classList.add('done');
+      circle.innerHTML = '<i class="ti ti-check" style="font-size:11px"></i>';
+    } else if (i === currentStep) {
+      circle.classList.add('active');
+      label.classList.add('active');
+      circle.innerHTML = i;
+    } else {
+      circle.innerHTML = i;
+    }
+    if (i < 5) {
+      var line = document.getElementById('line' + i);
+      if (line) {
+        if (i < currentStep) line.classList.add('done');
+        else line.classList.remove('done');
+      }
+    }
+  }
+}
+ 
+function triggerUpload() { document.getElementById('fileInput').click(); }
+ 
+function handleFile(input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { alert('File too large. Max 10MB.'); input.value = ''; return; }
+  var zone = document.getElementById('uploadZone');
+  zone.classList.add('has-file');
+  zone.innerHTML = '<div class="upload-icon"><i class="ti ti-circle-check" style="color:#0EA5A0"></i></div><div class="upload-title" style="color:#0EA5A0">Prescription ready</div><div class="upload-sub" style="color:#0EA5A0">Tap to change</div>';
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = formatSize(file.size) + ' · Ready';
+  document.getElementById('fileConfirmed').classList.remove('hidden');
+  document.getElementById('checkBtn').disabled = false;
+}
+ 
+function removeFile(e) {
+  e.stopPropagation();
+  var zone = document.getElementById('uploadZone');
+  zone.classList.remove('has-file');
+  zone.innerHTML = '<div class="upload-icon"><i class="ti ti-cloud-upload"></i></div><div class="upload-title">Tap to upload prescription</div><div class="upload-sub">JPG, PNG or PDF — max 10MB</div><div class="upload-types"><span class="upload-type-badge">JPG</span><span class="upload-type-badge">PNG</span><span class="upload-type-badge">PDF</span><span class="upload-type-badge">Max 10MB</span></div>';
+  document.getElementById('fileConfirmed').classList.add('hidden');
+  document.getElementById('fileInput').value = '';
+  document.getElementById('checkBtn').disabled = true;
+}
+ 
+function formatSize(bytes) {
+  if (bytes < 1048576) return Math.round(bytes / 1024) + ' KB';
+  return (bytes / 1048576).toFixed(1) + ' MB';
+}
+ 
+function sendPrescription() {
+  var fileInput = document.getElementById('fileInput');
+  var file = fileInput.files[0];
+  prescriptionId = 'RX-' + Date.now();
+  var timestamp = new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+ 
+  // Read file as base64 to send preview
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var payload = {
+      type: 'NEW_PRESCRIPTION',
+      prescriptionId: prescriptionId,
+      fileName: file ? file.name : 'prescription.jpg',
+      fileSize: file ? formatSize(file.size) : '',
+      fileType: file ? file.type : 'image/jpeg',
+      fileData: e.target.result, // base64
+      timestamp: timestamp,
+      patientLabel: 'Patient #' + prescriptionId.slice(-4)
+    };
+    if (channel) {
+      try { channel.postMessage(payload); } catch(err) {}
+    }
+    goTo(2);
+    // animate waiting steps
+    setTimeout(function() {
+      var ws2 = document.getElementById('ws2');
+      if (ws2) { ws2.classList.add('done-step'); ws2.querySelector('i').className = 'ti ti-circle-check'; }
+    }, 1500);
+  };
+ 
+  if (file) {
+    reader.readAsDataURL(file);
+  } else {
+    // demo mode: no real file
+    reader.onload({ target: { result: '' } });
+  }
+}
+ 
+function renderPriceBreakdown(data) {
+  var savings = data.originalTotal - data.discountedTotal;
+  var pct = Math.round((savings / data.originalTotal) * 100);
+  document.getElementById('patientSavingsAmt').textContent = 'You saved Rs ' + savings.toLocaleString() + ' \uD83C\uDF89';
+  document.getElementById('patientOrigTotal').textContent = 'Rs ' + data.originalTotal.toLocaleString();
+  document.getElementById('patientDiscountAmt').textContent = '\u2212 Rs ' + savings.toLocaleString() + ' (' + pct + '%)';
+  document.getElementById('patientFinalTotal').textContent = 'Rs ' + data.discountedTotal.toLocaleString();
+ 
+  var listEl = document.getElementById('patientMedList');
+  listEl.innerHTML = '';
+  (data.medicines || []).forEach(function(med) {
+    var discPrice = Math.round(med.origPrice * (1 - savings / data.originalTotal));
+    listEl.innerHTML += '<div class="medicine-item">' +
+      '<div class="med-info"><div class="med-name">' + med.name + '</div>' +
+      '<div class="med-qty">Qty: ' + med.qty + '</div>' +
+      '<div class="med-badge"><i class="ti ti-shield-check" style="font-size:10px"></i> Pharmacist Verified</div></div>' +
+      '<div class="med-prices"><div class="med-original">Rs ' + med.origPrice.toLocaleString() + '</div>' +
+      '<div class="med-discounted">Rs ' + discPrice.toLocaleString() + '</div></div></div>';
+  });
+}
+ 
+function placeOrder() {
+  var name = document.getElementById('nameInput').value.trim();
+  var phone = document.getElementById('phoneInput').value.trim();
+  var address = document.getElementById('addressInput').value.trim();
+  if (!name) { showToast('Please enter your full name'); return; }
+  if (!phone) { showToast('Please enter your mobile number'); return; }
+  if (!address) { showToast('Please enter your delivery address'); return; }
+ 
+  var orderId = '#MS-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 90000) + 10000);
+  document.getElementById('orderNum').textContent = orderId;
+ 
+  // Build confirm list
+  var savings = priceData ? (priceData.originalTotal - priceData.discountedTotal) : 1000;
+  var finalAmt = priceData ? priceData.discountedTotal : 4000;
+  document.getElementById('confirmSavings').textContent = '\u2212 Rs ' + savings.toLocaleString();
+  document.getElementById('confirmFinal').textContent = 'Rs ' + finalAmt.toLocaleString();
+ 
+  var confirmList = document.getElementById('confirmMedList');
+  confirmList.innerHTML = '';
+  var meds = (priceData && priceData.medicines) ? priceData.medicines : [
+    { name: 'Medicine 1', qty: '1x', origPrice: 1000 }
+  ];
+  meds.forEach(function(med) {
+    var discPrice = priceData ? Math.round(med.origPrice * (1 - savings / priceData.originalTotal)) : med.origPrice;
+    confirmList.innerHTML += '<div class="order-summary-row"><span>' + med.name + ' \u00d7 ' + med.qty + '</span><span style="color:#0EA5A0;font-weight:700">Rs ' + discPrice.toLocaleString() + '</span></div>';
+  });
+ 
+  // Notify pharmacist
+  if (channel) {
+    try {
+      channel.postMessage({
+        type: 'ORDER_PLACED',
+        orderId: orderId,
+        prescriptionId: prescriptionId,
+        name: name,
+        phone: phone,
+        address: address,
+        landmark: document.getElementById('landmarkInput').value.trim(),
+        medicines: meds,
+        originalTotal: priceData ? priceData.originalTotal : 5000,
+        discountedTotal: finalAmt,
+        savings: savings,
+        timestamp: new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' })
+      });
+    } catch(err) {}
+  }
+ 
+  goTo(5);
+}
+ 
+function startOver() {
+  ['nameInput','phoneInput','addressInput','landmarkInput'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+  removeFile({ stopPropagation: function(){} });
+  prescriptionId = null;
+  priceData = null;
+  goTo(1);
+}
+ 
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+ 
+document.getElementById('uploadZone').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerUpload(); }
+});
+document.getElementById('uploadZone').addEventListener('dragover', function(e) {
+  e.preventDefault(); this.style.borderColor = '#0EA5A0';
+});
+document.getElementById('uploadZone').addEventListener('dragleave', function() {
+  if (!this.classList.contains('has-file')) this.style.borderColor = '';
+});
+document.getElementById('uploadZone').addEventListener('drop', function(e) {
+  e.preventDefault(); this.style.borderColor = '';
+  var files = e.dataTransfer.files;
+  if (files.length > 0) {
+    var dt = new DataTransfer(); dt.items.add(files[0]);
+    var input = document.getElementById('fileInput');
+    input.files = dt.files;
+    handleFile(input);
+  }
+});
+</script>
+</body>
+</html>
