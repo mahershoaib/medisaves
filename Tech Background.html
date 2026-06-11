@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediSave — Pharmacist Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#0F172A;color:#E2E8F0;min-height:100vh}
+ 
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#1E293B}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
+ 
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+ 
+/* SIDEBAR */
+.sidebar{background:#0B1120;border-right:1px solid #1E293B;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.sidebar-header{padding:20px 18px 16px;border-bottom:1px solid #1E293B}
+.sidebar-logo{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.3px}
+.sidebar-role{font-size:11px;color:#64748B;margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+.conn-badge{display:flex;align-items:center;gap:6px;background:#0F2A1E;border:1px solid #14532D;border-radius:8px;padding:7px 10px;margin:14px 18px 0;font-size:11px;color:#4ADE80}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;flex-shrink:0}
+.conn-dot.offline{background:#F87171}
+.conn-badge.offline-badge{background:#2A0F0F;border-color:#7F1D1D;color:#F87171}
+ 
+.sidebar-nav{padding:14px 10px;flex:1;overflow-y:auto}
+.nav-section-label{font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:0.6px;padding:0 8px;margin-bottom:6px;margin-top:14px}
+.nav-section-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13px;color:#94A3B8;cursor:pointer;transition:background 0.15s,color 0.15s;margin-bottom:2px}
+.nav-item:hover{background:#1E293B;color:#E2E8F0}
+.nav-item.active{background:#0EA5A014;color:#0EA5A0;font-weight:600}
+.nav-item i{font-size:17px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:#0EA5A0;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;min-width:20px;text-align:center}
+.nav-badge.red{background:#EF4444}
+ 
+.sidebar-footer{padding:14px 18px;border-top:1px solid #1E293B}
+.pharmacist-info{display:flex;align-items:center;gap:10px}
+.pharmacist-avatar{width:36px;height:36px;border-radius:50%;background:#0EA5A020;border:1.5px solid #0EA5A0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0EA5A0;flex-shrink:0}
+.pharmacist-name{font-size:13px;font-weight:600;color:#E2E8F0}
+.pharmacist-title{font-size:11px;color:#64748B;margin-top:1px}
+ 
+/* MAIN CONTENT */
+.main{overflow-y:auto;display:flex;flex-direction:column}
+ 
+/* TOP BAR */
+.topbar{background:#0B1120;border-bottom:1px solid #1E293B;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:16px;font-weight:700;color:#fff}
+.topbar-sub{font-size:12px;color:#64748B;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.topbar-time{font-size:12px;color:#64748B;background:#1E293B;padding:6px 12px;border-radius:6px}
+ 
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 24px}
+.stat-card{background:#1E293B;border-radius:10px;padding:14px 16px;border:1px solid #334155}
+.stat-label{font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px}
+.stat-value{font-size:22px;font-weight:800;color:#fff}
+.stat-value.teal{color:#0EA5A0}
+.stat-value.green{color:#4ADE80}
+.stat-value.amber{color:#FBBF24}
+.stat-value.red{color:#F87171}
+.stat-sub{font-size:11px;color:#475569;margin-top:3px}
+ 
+/* CONTENT AREA */
+.content-area{padding:0 24px 24px;flex:1;display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+ 
+/* SECTION HEADERS */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:14px;font-weight:700;color:#fff}
+.section-count{font-size:12px;color:#64748B}
+ 
+/* PRESCRIPTION QUEUE */
+.queue-wrap{}
+.rx-card{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color 0.15s,background 0.15s;position:relative}
+.rx-card:hover{border-color:#0EA5A0;background:#1E293B}
+.rx-card.selected{border-color:#0EA5A0;background:#0EA5A010}
+.rx-card.new-rx{border-color:#FBBF24;animation:pulse-border 2s ease-in-out 3}
+@keyframes pulse-border{0%,100%{border-color:#FBBF24}50%{border-color:#F59E0B;box-shadow:0 0 0 3px #FBBF2420}}
+.rx-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rx-patient-id{font-size:13px;font-weight:700;color:#fff}
+.rx-time{font-size:11px;color:#64748B}
+.rx-status-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px}
+.status-new{background:#FBBF2420;color:#FBBF24;border:1px solid #FBBF2440}
+.status-reviewing{background:#0EA5A020;color:#0EA5A0;border:1px solid #0EA5A040}
+.status-priced{background:#4ADE8020;color:#4ADE80;border:1px solid #4ADE8040}
+.status-ordered{background:#818CF820;color:#818CF8;border:1px solid #818CF840}
+.rx-preview{width:100%;height:80px;object-fit:cover;border-radius:8px;background:#0F172A;border:1px solid #334155;display:flex;align-items:center;justify-content:center;font-size:11px;color:#475569;margin-bottom:10px;overflow:hidden}
+.rx-preview img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.rx-preview-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:4px}
+.rx-preview-placeholder i{font-size:24px;color:#334155}
+.rx-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:#64748B}
+.new-badge{position:absolute;top:-6px;right:10px;background:#FBBF24;color:#0F172A;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px}
+ 
+.empty-queue{background:#1E293B;border:1px dashed #334155;border-radius:12px;padding:40px 20px;text-align:center}
+.empty-queue i{font-size:40px;color:#334155;margin-bottom:10px}
+.empty-queue-title{font-size:14px;font-weight:600;color:#475569;margin-bottom:4px}
+.empty-queue-sub{font-size:12px;color:#374151}
+ 
+/* PRICING PANEL */
+.panel-wrap{}
+.pricing-panel{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:12px}
+.panel-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.panel-sub{font-size:12px;color:#64748B;margin-bottom:16px}
+ 
+.med-input-row{display:grid;grid-template-columns:1fr 90px 100px 32px;gap:8px;align-items:center;margin-bottom:8px}
+.med-input{width:100%;background:#0F172A;border:1px solid #334155;border-radius:7px;padding:8px 10px;font-size:12px;color:#E2E8F0;font-family:inherit;transition:border-color 0.15s}
+.med-input:focus{outline:none;border-color:#0EA5A0;background:#0B1A2A}
+.med-input::placeholder{color:#475569}
+.med-input-label{font-size:10px;color:#64748B;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.remove-med-btn{width:28px;height:28px;background:#2A1A1A;border:1px solid #4B1A1A;border-radius:6px;color:#F87171;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:background 0.15s}
+.remove-med-btn:hover{background:#3A1A1A}
+.add-med-btn{display:flex;align-items:center;gap:6px;font-size:12px;color:#0EA5A0;background:transparent;border:1px dashed #0EA5A050;border-radius:7px;padding:7px 12px;cursor:pointer;width:100%;margin-top:4px;font-family:inherit;transition:background 0.15s}
+.add-med-btn:hover{background:#0EA5A010}
+ 
+.totals-section{background:#0F172A;border-radius:8px;padding:14px;margin:14px 0}
+.total-input-group{margin-bottom:10px}
+.total-input-group:last-child{margin-bottom:0}
+.total-label{font-size:11px;color:#64748B;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px}
+.total-input-wrap{display:flex;align-items:center;gap:8px}
+.rs-prefix{font-size:13px;color:#64748B;font-weight:600;white-space:nowrap}
+.total-input{background:#1E293B;border:1px solid #334155;border-radius:7px;padding:8px 12px;font-size:15px;font-weight:700;color:#fff;font-family:inherit;width:100%;transition:border-color 0.15s}
+.total-input:focus{outline:none;border-color:#0EA5A0}
+.total-input.discount-input{color:#4ADE80}
+ 
+.savings-calc{background:#0F2A1E;border:1px solid #14532D;border-radius:8px;padding:12px 14px;margin:10px 0}
+.savings-calc-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.savings-calc-row:last-child{margin-bottom:0;font-size:15px;font-weight:800}
+.savings-calc-label{color:#64748B}
+.savings-calc-val{color:#4ADE80;font-weight:700}
+.savings-calc-pct{font-size:11px;background:#14532D;color:#4ADE80;padding:2px 7px;border-radius:10px;margin-left:6px}
+ 
+.send-btn{width:100%;background:#0EA5A0;color:#fff;border:none;border-radius:9px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 0.15s,transform 0.1s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.send-btn:hover{background:#0C9690}
+.send-btn:active{transform:scale(0.99)}
+.send-btn:disabled{background:#334155;color:#475569;cursor:not-allowed;transform:none}
+ 
+/* ORDERS PANEL */
+.orders-panel{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:18px}
+.order-notif{background:#0F172A;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid #818CF8;animation:slide-in 0.3s ease}
+@keyframes slide-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.order-notif.new{border-left-color:#4ADE80;background:#0F2A1E10}
+.order-notif-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.order-id{font-size:13px;font-weight:800;color:#818CF8}
+.order-time{font-size:11px;color:#475569}
+.order-detail-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;margin-bottom:6px}
+.order-detail-row i{color:#0EA5A0;font-size:14px;flex-shrink:0;margin-top:1px}
+.order-detail-label{color:#64748B;min-width:60px;flex-shrink:0}
+.order-detail-val{color:#CBD5E1;line-height:1.4}
+.order-amounts{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.amount-chip{font-size:11px;padding:4px 10px;border-radius:6px;font-weight:600}
+.chip-original{background:#1E293B;color:#64748B;border:1px solid #334155;text-decoration:line-through}
+.chip-final{background:#0EA5A020;color:#0EA5A0;border:1px solid #0EA5A040}
+.chip-savings{background:#0F2A1E;color:#4ADE80;border:1px solid #14532D}
+ 
+.status-select{background:#0F172A;border:1px solid #334155;border-radius:7px;padding:7px 10px;font-size:12px;color:#E2E8F0;font-family:inherit;width:100%;cursor:pointer;margin-top:8px}
+.status-select:focus{outline:none;border-color:#0EA5A0}
+ 
+/* NOTIFICATION TOAST */
+.notif-toast{position:fixed;top:20px;right:20px;background:#1E293B;border:1px solid #334155;border-radius:12px;padding:14px 18px;min-width:280px;z-index:9999;opacity:0;transform:translateX(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none}
+.notif-toast.show{opacity:1;transform:translateX(0);pointer-events:auto}
+.notif-toast-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.notif-toast-icon{font-size:18px;color:#4ADE80}
+.notif-toast-title{font-size:13px;font-weight:700;color:#fff}
+.notif-toast-body{font-size:12px;color:#94A3B8;line-height:1.5}
+.notif-toast-close{position:absolute;top:10px;right:10px;color:#475569;cursor:pointer;font-size:16px}
+.notif-toast-close:hover{color:#94A3B8}
+ 
+/* SELECT PANEL PLACEHOLDER */
+.select-placeholder{background:#1E293B;border:1px dashed #334155;border-radius:12px;padding:40px 20px;text-align:center}
+.select-placeholder i{font-size:40px;color:#334155;margin-bottom:10px}
+.select-placeholder-title{font-size:14px;font-weight:600;color:#475569;margin-bottom:4px}
+.select-placeholder-sub{font-size:12px;color:#374151}
+ 
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .content-area{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+ 
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">💊 MediSave</div>
+    <div class="sidebar-role">Pharmacist Portal</div>
+  </div>
+  <div class="conn-badge" id="connBadge">
+    <div class="conn-dot" id="connDot"></div>
+    <span id="connText">Connected to patient app</span>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Workspace</div>
+    <div class="nav-item active">
+      <i class="ti ti-layout-dashboard"></i>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item">
+      <i class="ti ti-prescription"></i>
+      <span>Prescriptions</span>
+      <span class="nav-badge" id="rxBadge">0</span>
+    </div>
+    <div class="nav-item">
+      <i class="ti ti-shopping-bag"></i>
+      <span>Orders</span>
+      <span class="nav-badge red" id="orderBadge">0</span>
+    </div>
+    <div class="nav-section-label">Management</div>
+    <div class="nav-item">
+      <i class="ti ti-users"></i>
+      <span>Patients</span>
+    </div>
+    <div class="nav-item">
+      <i class="ti ti-chart-bar"></i>
+      <span>Analytics</span>
+    </div>
+    <div class="nav-item">
+      <i class="ti ti-settings"></i>
+      <span>Settings</span>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="pharmacist-info">
+      <div class="pharmacist-avatar">DR</div>
+      <div>
+        <div class="pharmacist-name">Dr. Rizwan Ahmed</div>
+        <div class="pharmacist-title">Licensed Pharmacist</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN -->
+<div class="main">
+ 
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Pharmacist Dashboard</div>
+      <div class="topbar-sub">Review prescriptions and set prices for patients</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="topbar-time" id="topbarTime">--:-- --</div>
+    </div>
+  </div>
+ 
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Queue</div>
+      <div class="stat-value teal" id="statQueue">0</div>
+      <div class="stat-sub">Awaiting review</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Priced</div>
+      <div class="stat-value" id="statPriced">0</div>
+      <div class="stat-sub">Sent to patients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Orders</div>
+      <div class="stat-value green" id="statOrders">0</div>
+      <div class="stat-sub">Placed today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Savings Given</div>
+      <div class="stat-value amber" id="statSavings">Rs 0</div>
+      <div class="stat-sub">Patient savings</div>
+    </div>
+  </div>
+ 
+  <!-- CONTENT AREA -->
+  <div class="content-area">
+ 
+    <!-- LEFT: QUEUE + ORDERS -->
+    <div>
+      <div class="section-header">
+        <div class="section-title"><i class="ti ti-clipboard-list" style="vertical-align:-3px;margin-right:6px;color:#0EA5A0"></i>Prescription Queue</div>
+        <div class="section-count" id="queueCount">0 prescriptions</div>
+      </div>
+      <div id="rxQueue">
+        <div class="empty-queue" id="emptyQueue">
+          <i class="ti ti-inbox"></i>
+          <div class="empty-queue-title">No prescriptions yet</div>
+          <div class="empty-queue-sub">Waiting for patients to upload…</div>
+        </div>
+      </div>
+ 
+      <div class="section-header" style="margin-top:20px">
+        <div class="section-title"><i class="ti ti-bell" style="vertical-align:-3px;margin-right:6px;color:#818CF8"></i>Order Notifications</div>
+        <div class="section-count" id="ordersCount">0 orders</div>
+      </div>
+      <div id="ordersPanel">
+        <div class="orders-panel" id="emptyOrders" style="text-align:center;padding:28px">
+          <i class="ti ti-shopping-cart" style="font-size:32px;color:#334155;display:block;margin-bottom:8px"></i>
+          <div style="font-size:13px;color:#475569;font-weight:600">No orders yet</div>
+          <div style="font-size:12px;color:#374151;margin-top:4px">Orders appear here in real time</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- RIGHT: PRICING PANEL -->
+    <div id="rightPanel">
+      <div class="select-placeholder" id="selectPlaceholder">
+        <i class="ti ti-hand-click"></i>
+        <div class="select-placeholder-title">Select a prescription</div>
+        <div class="select-placeholder-sub">Click any prescription card on the left to set prices</div>
+      </div>
+ 
+      <div id="pricingPanel" style="display:none">
+        <div class="pricing-panel">
+          <div class="panel-title" id="panelRxId">Set Medicine Prices</div>
+          <div class="panel-sub" id="panelRxMeta">Add medicines from the prescription and set prices</div>
+ 
+          <div style="font-size:11px;color:#64748B;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.4px">Medicines List</div>
+          <div style="display:grid;grid-template-columns:1fr 90px 100px 32px;gap:8px;margin-bottom:6px">
+            <div class="med-input-label">Medicine Name</div>
+            <div class="med-input-label">Qty</div>
+            <div class="med-input-label">Orig. Price</div>
+            <div></div>
+          </div>
+          <div id="medRows"></div>
+          <button class="add-med-btn" onclick="addMedRow()">
+            <i class="ti ti-plus"></i> Add Medicine
+          </button>
+ 
+          <div class="totals-section">
+            <div class="total-input-group">
+              <div class="total-label">Original Market Total</div>
+              <div class="total-input-wrap">
+                <span class="rs-prefix">Rs</span>
+                <input class="total-input" type="number" id="origTotalInput" placeholder="0" oninput="calcSavings()" readonly>
+              </div>
+            </div>
+            <div class="total-input-group">
+              <div class="total-label">Your Discounted Price</div>
+              <div class="total-input-wrap">
+                <span class="rs-prefix">Rs</span>
+                <input class="total-input discount-input" type="number" id="discTotalInput" placeholder="e.g. 4000" oninput="calcSavings()">
+              </div>
+            </div>
+          </div>
+ 
+          <div class="savings-calc" id="savingsCalc" style="display:none">
+            <div class="savings-calc-row">
+              <span class="savings-calc-label">Original price</span>
+              <span class="savings-calc-val" id="scOrig">Rs 0</span>
+            </div>
+            <div class="savings-calc-row">
+              <span class="savings-calc-label">Discounted price</span>
+              <span class="savings-calc-val" id="scDisc">Rs 0</span>
+            </div>
+            <div class="savings-calc-row">
+              <span class="savings-calc-label">Patient saves</span>
+              <span class="savings-calc-val">
+                <span id="scSavings">Rs 0</span>
+                <span class="savings-calc-pct" id="scPct">0%</span>
+              </span>
+            </div>
+          </div>
+ 
+          <button class="send-btn" id="sendBtn" onclick="sendPrice()" disabled>
+            <i class="ti ti-send"></i> Send Price to Patient
+          </button>
+        </div>
+      </div>
+    </div>
+ 
+  </div><!-- /content-area -->
+</div><!-- /main -->
+</div><!-- /layout -->
+ 
+<!-- NOTIFICATION TOAST -->
+<div class="notif-toast" id="notifToast">
+  <i class="ti ti-x notif-toast-close" onclick="closeToast()"></i>
+  <div class="notif-toast-header">
+    <i class="ti ti-bell notif-toast-icon" id="toastIcon"></i>
+    <div class="notif-toast-title" id="toastTitle">New Prescription</div>
+  </div>
+  <div class="notif-toast-body" id="toastBody">A patient has uploaded a prescription</div>
+</div>
+ 
+<script>
+var channel = null;
+var prescriptions = {};
+var orders = {};
+var selectedRxId = null;
+var totalSavings = 0;
+ 
+try {
+  channel = new BroadcastChannel('medisave_channel');
+  channel.onmessage = function(e) { handleMessage(e.data); };
+  setConnected(true);
+} catch(err) {
+  setConnected(false);
+}
+ 
+// clock
+function updateClock() {
+  document.getElementById('topbarTime').textContent = new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+setInterval(updateClock, 1000); updateClock();
+ 
+// Respond to patient pings
+setInterval(function() {
+  if (channel) {
+    try { channel.postMessage({ type: 'PHARMACIST_PONG' }); } catch(e) {}
+  }
+}, 2000);
+ 
+function setConnected(on) {
+  var dot = document.getElementById('connDot');
+  var txt = document.getElementById('connText');
+  var badge = document.getElementById('connBadge');
+  if (on) {
+    dot.classList.remove('offline');
+    txt.textContent = 'Connected to patient app';
+    badge.classList.remove('offline-badge');
+  } else {
+    dot.classList.add('offline');
+    txt.textContent = 'Waiting for patient app…';
+    badge.classList.add('offline-badge');
+  }
+}
+ 
+function handleMessage(data) {
+  if (data.type === 'PATIENT_PING') { setConnected(true); return; }
+ 
+  if (data.type === 'NEW_PRESCRIPTION') {
+    receivePrescription(data);
+  }
+  if (data.type === 'ORDER_PLACED') {
+    receiveOrder(data);
+  }
+}
+ 
+function receivePrescription(data) {
+  prescriptions[data.prescriptionId] = Object.assign({}, data, { status: 'new' });
+  renderQueue();
+  updateStats();
+  showToast('bell', '🔔 New Prescription', data.patientLabel + ' uploaded at ' + data.timestamp);
+  playNotifSound();
+}
+ 
+function receiveOrder(data) {
+  orders[data.orderId] = Object.assign({}, data, { status: 'pending' });
+  if (prescriptions[data.prescriptionId]) {
+    prescriptions[data.prescriptionId].status = 'ordered';
+  }
+  totalSavings += (data.savings || 0);
+  renderQueue();
+  renderOrders();
+  updateStats();
+  showToast('shopping-bag', '🛒 New Order!', data.name + ' placed an order — ' + data.orderId);
+}
+ 
+function renderQueue() {
+  var container = document.getElementById('rxQueue');
+  var keys = Object.keys(prescriptions);
+  document.getElementById('queueCount').textContent = keys.length + ' prescription' + (keys.length !== 1 ? 's' : '');
+  document.getElementById('rxBadge').textContent = keys.filter(function(k) { return prescriptions[k].status === 'new'; }).length;
+ 
+  if (keys.length === 0) {
+    container.innerHTML = '<div class="empty-queue" id="emptyQueue"><i class="ti ti-inbox"></i><div class="empty-queue-title">No prescriptions yet</div><div class="empty-queue-sub">Waiting for patients to upload…</div></div>';
+    return;
+  }
+ 
+  container.innerHTML = keys.reverse().map(function(rxId) {
+    var rx = prescriptions[rxId];
+    var statusLabel = { new: 'New', reviewing: 'Reviewing', priced: 'Priced', ordered: 'Ordered' }[rx.status] || 'New';
+    var statusClass = { new: 'status-new', reviewing: 'status-reviewing', priced: 'status-priced', ordered: 'status-ordered' }[rx.status] || 'status-new';
+    var isNew = rx.status === 'new';
+    var selected = selectedRxId === rxId ? 'selected' : '';
+    var newClass = isNew ? 'new-rx' : '';
+ 
+    var previewHtml = '';
+    if (rx.fileData && rx.fileType && rx.fileType.startsWith('image')) {
+      previewHtml = '<div class="rx-preview"><img src="' + rx.fileData + '" alt="Prescription"></div>';
+    } else if (rx.fileData && rx.fileType === 'application/pdf') {
+      previewHtml = '<div class="rx-preview"><div class="rx-preview-placeholder"><i class="ti ti-file-type-pdf" style="color:#F87171"></i><span>PDF Prescription</span></div></div>';
+    } else {
+      previewHtml = '<div class="rx-preview"><div class="rx-preview-placeholder"><i class="ti ti-file-description"></i><span>Prescription file</span></div></div>';
+    }
+ 
+    return '<div class="rx-card ' + selected + ' ' + newClass + '" onclick="selectRx(\'' + rxId + '\')">' +
+      (isNew ? '<div class="new-badge">NEW</div>' : '') +
+      '<div class="rx-card-header"><span class="rx-patient-id">' + (rx.patientLabel || rxId) + '</span>' +
+      '<span class="rx-status-badge ' + statusClass + '">' + statusLabel + '</span></div>' +
+      previewHtml +
+      '<div class="rx-meta"><i class="ti ti-clock" style="font-size:12px"></i>' + rx.timestamp +
+      ' &nbsp;·&nbsp; <i class="ti ti-file" style="font-size:12px"></i> ' + (rx.fileName || 'prescription') + '</div></div>';
+  }).join('');
+}
+ 
+function renderOrders() {
+  var keys = Object.keys(orders);
+  document.getElementById('ordersCount').textContent = keys.length + ' order' + (keys.length !== 1 ? 's' : '');
+  document.getElementById('orderBadge').textContent = keys.length;
+ 
+  if (keys.length === 0) {
+    document.getElementById('ordersPanel').innerHTML = '<div class="orders-panel" id="emptyOrders" style="text-align:center;padding:28px"><i class="ti ti-shopping-cart" style="font-size:32px;color:#334155;display:block;margin-bottom:8px"></i><div style="font-size:13px;color:#475569;font-weight:600">No orders yet</div><div style="font-size:12px;color:#374151;margin-top:4px">Orders appear here in real time</div></div>';
+    return;
+  }
+ 
+  var html = '<div class="orders-panel">';
+  keys.reverse().forEach(function(orderId) {
+    var o = orders[orderId];
+    var medList = (o.medicines || []).map(function(m) { return m.name + ' ×' + m.qty; }).join(', ');
+    html += '<div class="order-notif new">' +
+      '<div class="order-notif-header"><span class="order-id">' + orderId + '</span><span class="order-time">' + o.timestamp + '</span></div>' +
+      '<div class="order-detail-row"><i class="ti ti-user"></i><span class="order-detail-label">Name</span><span class="order-detail-val">' + o.name + '</span></div>' +
+      '<div class="order-detail-row"><i class="ti ti-phone"></i><span class="order-detail-label">Mobile</span><span class="order-detail-val">' + o.phone + '</span></div>' +
+      '<div class="order-detail-row"><i class="ti ti-map-pin"></i><span class="order-detail-label">Address</span><span class="order-detail-val">' + o.address + (o.landmark ? ' · ' + o.landmark : '') + '</span></div>' +
+      '<div class="order-detail-row"><i class="ti ti-pill"></i><span class="order-detail-label">Medicines</span><span class="order-detail-val">' + medList + '</span></div>' +
+      '<div class="order-amounts">' +
+      '<span class="amount-chip chip-original">Rs ' + (o.originalTotal || 0).toLocaleString() + '</span>' +
+      '<span class="amount-chip chip-final">Rs ' + (o.discountedTotal || 0).toLocaleString() + '</span>' +
+      '<span class="amount-chip chip-savings">Saved Rs ' + (o.savings || 0).toLocaleString() + '</span>' +
+      '</div>' +
+      '<select class="status-select" onchange="updateOrderStatus(\'' + orderId + '\', this.value)">' +
+      '<option value="pending" ' + (o.status==='pending'?'selected':'') + '>⏳ Pending</option>' +
+      '<option value="packing" ' + (o.status==='packing'?'selected':'') + '>📦 Packing</option>' +
+      '<option value="delivery" ' + (o.status==='delivery'?'selected':'') + '>🚗 Out for Delivery</option>' +
+      '<option value="delivered" ' + (o.status==='delivered'?'selected':'') + '>✅ Delivered</option>' +
+      '</select></div>';
+  });
+  html += '</div>';
+  document.getElementById('ordersPanel').innerHTML = html;
+}
+ 
+function updateOrderStatus(orderId, status) {
+  if (orders[orderId]) orders[orderId].status = status;
+  if (channel) {
+    try { channel.postMessage({ type: 'ORDER_STATUS_UPDATE', orderId: orderId, status: status }); } catch(e) {}
+  }
+}
+ 
+function updateStats() {
+  var rxKeys = Object.keys(prescriptions);
+  var queue = rxKeys.filter(function(k) { return prescriptions[k].status === 'new' || prescriptions[k].status === 'reviewing'; }).length;
+  var priced = rxKeys.filter(function(k) { return prescriptions[k].status === 'priced' || prescriptions[k].status === 'ordered'; }).length;
+  document.getElementById('statQueue').textContent = queue;
+  document.getElementById('statPriced').textContent = priced;
+  document.getElementById('statOrders').textContent = Object.keys(orders).length;
+  document.getElementById('statSavings').textContent = 'Rs ' + totalSavings.toLocaleString();
+}
+ 
+// Med rows
+var medRowCount = 0;
+function addMedRow(name, qty, price) {
+  medRowCount++;
+  var id = 'med_' + medRowCount;
+  var row = document.createElement('div');
+  row.className = 'med-input-row';
+  row.id = id;
+  row.innerHTML =
+    '<input class="med-input" type="text" placeholder="e.g. Metformin 500mg" value="' + (name||'') + '" oninput="recalcOrigTotal()">' +
+    '<input class="med-input" type="text" placeholder="e.g. 30" value="' + (qty||'') + '">' +
+    '<input class="med-input" type="number" placeholder="Rs" value="' + (price||'') + '" oninput="recalcOrigTotal()">' +
+    '<button class="remove-med-btn" onclick="removeMedRow(\'' + id + '\')"><i class="ti ti-x" style="font-size:12px"></i></button>';
+  document.getElementById('medRows').appendChild(row);
+  recalcOrigTotal();
+}
+ 
+function removeMedRow(id) {
+  var el = document.getElementById(id);
+  if (el) el.remove();
+  recalcOrigTotal();
+}
+ 
+function recalcOrigTotal() {
+  var rows = document.querySelectorAll('#medRows .med-input-row');
+  var total = 0;
+  rows.forEach(function(row) {
+    var inputs = row.querySelectorAll('input');
+    var price = parseFloat(inputs[2].value) || 0;
+    total += price;
+  });
+  document.getElementById('origTotalInput').value = total > 0 ? total : '';
+  calcSavings();
+}
+ 
+function collectMedicines() {
+  var rows = document.querySelectorAll('#medRows .med-input-row');
+  var meds = [];
+  rows.forEach(function(row) {
+    var inputs = row.querySelectorAll('input');
+    var name = inputs[0].value.trim();
+    var qty = inputs[1].value.trim() || '1';
+    var price = parseFloat(inputs[2].value) || 0;
+    if (name) meds.push({ name: name, qty: qty, origPrice: price });
+  });
+  return meds;
+}
+ 
+function calcSavings() {
+  var orig = parseFloat(document.getElementById('origTotalInput').value) || 0;
+  var disc = parseFloat(document.getElementById('discTotalInput').value) || 0;
+  var savings = orig - disc;
+  var pct = orig > 0 ? Math.round((savings / orig) * 100) : 0;
+  var calcEl = document.getElementById('savingsCalc');
+  var sendBtn = document.getElementById('sendBtn');
+ 
+  if (orig > 0 && disc > 0 && disc < orig) {
+    calcEl.style.display = 'block';
+    document.getElementById('scOrig').textContent = 'Rs ' + orig.toLocaleString();
+    document.getElementById('scDisc').textContent = 'Rs ' + disc.toLocaleString();
+    document.getElementById('scSavings').textContent = 'Rs ' + savings.toLocaleString();
+    document.getElementById('scPct').textContent = pct + '%';
+    sendBtn.disabled = false;
+  } else {
+    calcEl.style.display = 'none';
+    sendBtn.disabled = true;
+  }
+}
+ 
+function selectRx(rxId) {
+  selectedRxId = rxId;
+  var rx = prescriptions[rxId];
+  if (!rx) return;
+  rx.status = 'reviewing';
+  renderQueue();
+ 
+  document.getElementById('selectPlaceholder').style.display = 'none';
+  document.getElementById('pricingPanel').style.display = 'block';
+  document.getElementById('panelRxId').textContent = 'Pricing: ' + (rx.patientLabel || rxId);
+  document.getElementById('panelRxMeta').textContent = 'Received at ' + rx.timestamp + ' · ' + (rx.fileName || 'prescription');
+ 
+  // Reset form
+  document.getElementById('medRows').innerHTML = '';
+  medRowCount = 0;
+  document.getElementById('origTotalInput').value = '';
+  document.getElementById('discTotalInput').value = '';
+  document.getElementById('savingsCalc').style.display = 'none';
+  document.getElementById('sendBtn').disabled = true;
+  // Add 3 default rows
+  addMedRow(); addMedRow(); addMedRow();
+}
+ 
+function sendPrice() {
+  var meds = collectMedicines();
+  var orig = parseFloat(document.getElementById('origTotalInput').value) || 0;
+  var disc = parseFloat(document.getElementById('discTotalInput').value) || 0;
+ 
+  if (meds.length === 0) { showNotifToast('warning', 'Add Medicines', 'Please add at least one medicine.'); return; }
+  if (!orig || !disc || disc >= orig) { showNotifToast('warning', 'Invalid Prices', 'Discounted price must be less than original.'); return; }
+ 
+  var payload = {
+    type: 'PRICE_SENT',
+    prescriptionId: selectedRxId,
+    medicines: meds,
+    originalTotal: orig,
+    discountedTotal: disc,
+    timestamp: new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' })
+  };
+ 
+  if (channel) {
+    try {
+      channel.postMessage(payload);
+      prescriptions[selectedRxId].status = 'priced';
+      totalSavings += (orig - disc);
+      renderQueue();
+      updateStats();
+      document.getElementById('sendBtn').textContent = '✓ Price Sent!';
+      document.getElementById('sendBtn').style.background = '#16A34A';
+      document.getElementById('sendBtn').disabled = true;
+      showNotifToast('check', 'Price Sent!', 'Patient can now see their discounted price.');
+      setTimeout(function() {
+        document.getElementById('sendBtn').innerHTML = '<i class="ti ti-send"></i> Send Price to Patient';
+        document.getElementById('sendBtn').style.background = '';
+      }, 3000);
+    } catch(err) {
+      showNotifToast('alert', 'Error', 'Could not send. Is patient tab open?');
+    }
+  } else {
+    showNotifToast('alert', 'No Connection', 'BroadcastChannel not available. Open both files in the same browser.');
+  }
+}
+ 
+var toastTimer = null;
+function showToast(icon, title, body) {
+  showNotifToast(icon, title, body);
+}
+ 
+function showNotifToast(icon, title, body) {
+  document.getElementById('toastIcon').className = 'ti ti-' + icon + ' notif-toast-icon';
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastBody').textContent = body;
+  var t = document.getElementById('notifToast');
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { t.classList.remove('show'); }, 5000);
+}
+ 
+function closeToast() {
+  document.getElementById('notifToast').classList.remove('show');
+}
+ 
+function playNotifSound() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+<script>
+const channel = new BroadcastChannel("medisave");
+</script>
+
+</script>
+</body>
+</html>
